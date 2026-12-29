@@ -2,311 +2,396 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #111b29;
-  color: #e5eaf1;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 25px 6%;
-  background: #172435;
-}
-
-header h1 {
-  color: #a9c2df;
-  letter-spacing: 4px;
-  font-size: 28px;
-}
-
-header p {
-  color: #8fa4bd;
-  margin-top: 7px;
-  font-size: 13px;
-}
-
-main {
-  padding: 25px 6%;
-}
-
-input {
-  width: 100%;
-  padding: 16px;
-  background: #202f42;
-  border: 1px solid #354b63;
-  border-radius: 12px;
-  color: white;
-  font-size: 15px;
-}
-
-h2 {
-  margin: 30px 0 17px;
-  font-size: 21px;
-}
-
-button {
-  background: #26394f;
-  border: 1px solid #405671;
-  color: #dce6f2;
-  padding: 11px 17px;
-  border-radius: 25px;
-  margin: 4px;
-}
-</style>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CINEMORA</title>
 
 <style>
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #101722;
+    --panel: #182332;
+    --panel2: #202d3e;
+    --text: #edf1f7;
+    --muted: #929eaf;
+    --accent: #7894b5;
 }
 
 body {
-  background: #101923;
-  color: #e5eaf1;
-  font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
 }
 
 header {
-  padding: 22px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #121e2b;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(16, 23, 34, .94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #293648;
+    padding: 17px 6%;
+}
+
+.header-inner {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
 .logo {
-  font-size: 24px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  color: #a9c2df;
-}
-
-header button, button {
-  cursor: pointer;
-}
-
-nav button {
-  background: none;
-  border: none;
-  color: #b7c5d6;
-  margin-left: 18px;
-  font-size: 14px;
-}
-
-main {
-  padding: 25px 6%;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #dce7f5;
+    cursor: pointer;
 }
 
 .search {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 25px;
+    width: min(390px, 55%);
+    padding: 12px 17px;
+    background: #202d3e;
+    border: 1px solid #35445a;
+    border-radius: 12px;
+    color: white;
+    outline: none;
 }
 
-.search input {
-  flex: 1;
-  min-width: 0;
-  background: #202e3d;
-  border: 1px solid #34465b;
-  border-radius: 12px;
-  padding: 15px;
-  color: white;
-  outline: none;
-  font-size: 15px;
+.search:focus {
+    border-color: #8ca8ca;
 }
 
-.search button {
-  border: none;
-  border-radius: 12px;
-  padding: 0 20px;
-  background: #637f9f;
-  color: white;
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 6% 70px;
 }
 
-h2 {
-  margin: 25px 0 17px;
-  font-size: 21px;
+.welcome {
+    padding: 35px 0 30px;
+}
+
+.welcome small {
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.welcome h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 12px 0;
+}
+
+.welcome p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.section-title {
+    font-size: 21px;
+    margin: 28px 0 17px;
 }
 
 .genres {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 28px;
 }
 
-.genre {
-  flex-shrink: 0;
-  background: #202e3d;
-  color: #c3d0df;
-  border: 1px solid #35485e;
-  padding: 10px 17px;
-  border-radius: 30px;
-  cursor: pointer;
+.genre-btn {
+    background: var(--panel);
+    border: 1px solid #344256;
+    color: #c4cfdd;
+    padding: 9px 16px;
+    border-radius: 20px;
+    transition: .2s;
 }
 
-.genre.active {
-  background: #617f9f;
-  color: white;
+.genre-btn:hover,
+.genre-btn.active {
+    background: #718ba9;
+    color: #101722;
+    border-color: #718ba9;
 }
 
-.movies {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-  gap: 20px;
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
 }
 
-.movie {
-  cursor: pointer;
-  min-width: 0;
+.tab {
+    border: none;
+    color: var(--muted);
+    background: transparent;
+    padding: 8px 0;
 }
 
-.movie img {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border-radius: 11px;
-  background: #263648;
-  transition: .25s;
+.tab.active {
+    color: white;
+    border-bottom: 2px solid #91aaca;
 }
 
-.movie:hover img {
-  transform: scale(1.035);
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 25px 17px;
 }
 
-.movie h3 {
-  font-size: 14px;
-  margin-top: 9px;
+.movie-card {
+    min-width: 0;
+    cursor: pointer;
+    transition: transform .2s;
 }
 
-.movie p {
-  color: #8d9eaf;
-  font-size: 12px;
-  margin-top: 5px;
+.movie-card:hover {
+    transform: translateY(-5px);
+}
+
+.poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #34465c, #172231);
+    position: relative;
+}
+
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.poster-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9eafc4;
+    font-size: 40px;
+}
+
+.movie-name {
+    font-size: 15px;
+    margin-top: 11px;
+    line-height: 1.4;
+}
+
+.movie-year {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.empty {
+    color: var(--muted);
+    padding: 40px 0;
+    text-align: center;
+    grid-column: 1 / -1;
 }
 
 /* Страница фильма */
 
 #details {
-  display: none;
-  padding-bottom: 50px;
+    display: none;
+    position: relative;
+    min-height: 100vh;
 }
 
-.hero {
-  height: 480px;
-  position: relative;
-  background-size: cover;
-  background-position: center 30%;
-  display: flex;
-  align-items: flex-end;
-  padding: 40px 6%;
+.backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 620px;
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity .15s;
+    pointer-events: none;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(16,25,35,.12),
-    rgba(16,25,35,.65) 50%,
-    #101923 100%
-  );
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 650px;
-}
-
-.hero h1 {
-  font-size: clamp(27px, 5vw, 43px);
-  margin-bottom: 12px;
-}
-
-.hero p {
-  color: #c0ccda;
-  font-size: 14px;
+.backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(16,23,34,.25),
+        rgba(16,23,34,.65) 45%,
+        var(--bg) 100%
+    );
 }
 
 .detail-content {
-  padding: 25px 6%;
-  max-width: 900px;
+    position: relative;
+    z-index: 1;
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px 6% 70px;
 }
 
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px 0;
-  color: #a9bfd5;
-  font-size: 14px;
+.back-btn {
+    border: 1px solid #506078;
+    color: white;
+    background: rgba(20,30,44,.8);
+    padding: 10px 17px;
+    border-radius: 9px;
+    margin-bottom: 280px;
+}
+
+.detail-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 35px;
+}
+
+.detail-poster {
+    width: 220px;
+    min-width: 220px;
+    aspect-ratio: 2 / 3;
+    border-radius: 13px;
+    overflow: hidden;
+    background: var(--panel2);
+}
+
+.detail-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-info {
+    padding-top: 15px;
+}
+
+.detail-info h1 {
+    font-size: clamp(28px, 5vw, 45px);
+    margin-bottom: 8px;
+}
+
+.original-title {
+    color: #aab8ca;
+    margin-bottom: 20px;
+}
+
+.metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #c0ccda;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.metadata span {
+    background: rgba(34,48,66,.85);
+    padding: 8px 11px;
+    border-radius: 7px;
 }
 
 .description {
-  line-height: 1.7;
-  color: #c3ceda;
-  margin: 15px 0 25px;
+    color: #c2ccda;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 20px 0;
 }
 
-.back {
-  background: #26394d;
-  border: none;
-  color: white;
-  padding: 11px 17px;
-  border-radius: 9px;
-  margin: 20px 6%;
+.favorite-btn {
+    border: 1px solid #627891;
+    background: #243449;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 9px;
 }
 
-.collection {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 15px;
+.favorite-btn.active {
+    background: #718ba9;
+    color: #101722;
 }
 
-.collection .movie img {
-  width: 100%;
+.detail-section {
+    margin-top: 42px;
 }
 
-.favorite {
-  background: #354c65;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 10px;
+.detail-section h2 {
+    font-size: 21px;
+    margin-bottom: 16px;
 }
 
-.message {
-  color: #aab9c9;
-  padding: 25px 0;
+.franchise-text {
+    color: #aebacc;
+    line-height: 1.7;
 }
 
-@media(max-width: 500px) {
-  header { padding: 18px 5%; }
-  main { padding: 20px 5%; }
-  .movies {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-  }
-  .hero { height: 400px; }
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #68778a;
+    border-top: 1px solid #263345;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    header {
+        padding: 14px 5%;
+    }
+
+    .header-inner {
+        flex-wrap: wrap;
+    }
+
+    .search {
+        width: 100%;
+        order: 2;
+    }
+
+    main {
+        padding: 20px 5% 50px;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 23px 13px;
+    }
+
+    .detail-main {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .detail-poster {
+        width: 145px;
+        min-width: 145px;
+    }
+
+    .back-btn {
+        margin-bottom: 240px;
+    }
+
+    .backdrop {
+        height: 550px;
+    }
 }
 </style>
 </head>
@@ -314,416 +399,335 @@ h2 {
 <body>
 
 <header>
-  <div class="logo">CINEMORA</div>
-  <nav>
-    <button onclick="showHome()">Главная</button>
-    <button onclick="showFavorites()">Избранное</button>
-  </nav>
+    <div class="header-inner">
+        <div class="logo" onclick="showHome()">CINEMORA</div>
+        <input
+            class="search"
+            id="search"
+            type="search"
+            placeholder="Поиск фильмов или жанров..."
+            oninput="renderMovies()"
+        >
+    </div>
 </header>
 
 <main id="home">
 
-  <div class="search">
-    <input id="query" placeholder="Название фильма или жанр...">
-    <button onclick="searchMovies()">Найти</button>
-  </div>
+    <section class="welcome">
+        <small>YOUR PERSONAL CINEMA</small>
+        <h1>Открой свой мир кино.</h1>
+        <p>Фильмы, истории и целые киновселенные — в одном месте.</p>
+    </section>
 
-  <h2>Жанры</h2>
-  <div class="genres" id="genres"></div>
+    <h2 class="section-title">Жанры</h2>
+    <div class="genres" id="genres"></div>
 
-  <h2 id="sectionTitle">Популярное</h2>
-  <div class="movies" id="movies"></div>
-  <p class="message" id="message"></p>
+    <h2 class="section-title" id="movies-title">Популярное</h2>
+
+    <div class="tabs">
+        <button class="tab active" id="all-tab" onclick="setTab('all')">Все фильмы</button>
+        <button class="tab" id="fav-tab" onclick="setTab('favorites')">Избранное</button>
+    </div>
+
+    <div class="movies-grid" id="movies"></div>
 
 </main>
 
 <section id="details">
-  <button class="back" onclick="showHome()">← Назад</button>
+    <div class="backdrop" id="backdrop"></div>
 
-  <div class="hero" id="hero">
-    <div class="hero-content">
-      <h1 id="movieTitle"></h1>
-      <p id="originalTitle"></p>
+    <div class="detail-content">
+        <button class="back-btn" onclick="showHome()">← Назад к фильмам</button>
+
+        <div class="detail-main">
+            <div class="detail-poster" id="detail-poster"></div>
+
+            <div class="detail-info">
+                <h1 id="detail-title"></h1>
+                <div class="original-title" id="detail-original"></div>
+                <div class="metadata" id="detail-meta"></div>
+                <p class="description" id="detail-description"></p>
+                <button class="favorite-btn" id="favorite-button"></button>
+            </div>
+        </div>
+
+        <div class="detail-section" id="franchise-section">
+            <h2>Франшиза</h2>
+            <p class="franchise-text" id="franchise-text"></p>
+        </div>
+
+        <div class="detail-section">
+            <h2>Похожие фильмы</h2>
+            <div class="movies-grid" id="similar-movies"></div>
+        </div>
     </div>
-  </div>
-
-  <div class="detail-content">
-    <div class="meta" id="meta"></div>
-
-    <button class="favorite" id="favoriteBtn">
-      ♡ В избранное
-    </button>
-
-    <h2>Описание</h2>
-    <p class="description" id="description"></p>
-
-    <div id="partsBlock" style="display:none">
-      <h2>Все части</h2>
-      <div class="collection" id="parts"></div>
-    </div>
-  </div>
 </section>
+
+<footer>
+    CINEMORA © 2026 · Personal movie collection
+</footer>
 
 <script>
 
-// ВСТАВЬ СЮДА СВОЙ API-КЛЮЧ TMDB
-const API_KEY = "ВСТАВЬ_СВОЙ_API_KEY";
+/* ==========================================
+   ДОБАВЛЯЙ ФИЛЬМЫ В ЭТОТ СПИСОК
+   ========================================== */
 
-const API = "https://api.themoviedb.org/3";
-const IMG = "https://image.tmdb.org/t/p/";
+const films = [
 
-let genresList = [];
-let currentMovies = [];
-let currentMovie = null;
-let favorites = JSON.parse(
-  localStorage.getItem("favorites") || "[]"
-);
+    {
+        id: 1,
+        title: "Бегущий в лабиринте",
+        original: "The Maze Runner",
+        year: 2014,
+        genres: ["Фантастика", "Боевик", "Триллер"],
+        duration: "1 ч 53 мин",
+        description: "Подросток оказывается в загадочном месте, окружённом огромным лабиринтом. Вместе с другими ребятами ему предстоит раскрыть тайну этого места.",
+        poster: "",
+        backdrop: "",
+        franchise: "Бегущий в лабиринте",
+        parts: "3 фильма"
+    },
 
-const home = document.getElementById("home");
-const details = document.getElementById("details");
-const movieContainer = document.getElementById("movies");
-const message = document.getElementById("message");
+    {
+        id: 2,
+        title: "Реальная сталь",
+        original: "Real Steel",
+        year: 2011,
+        genres: ["Фантастика", "Боевик", "Драма"],
+        duration: "2 ч 7 мин",
+        description: "В будущем бокс заменили сражения огромных роботов. Бывший боксёр и его сын находят старого робота и пытаются привести его в порядок.",
+        poster: "",
+        backdrop: "",
+        franchise: "Отдельный фильм",
+        parts: "1 фильм"
+    },
 
-async function api(path) {
-  const response = await fetch(
-    API + path +
-    (path.includes("?") ? "&" : "?") +
-    "api_key=" + API_KEY +
-    "&language=ru-RU"
-  );
+    {
+        id: 3,
+        title: "Дивергент",
+        original: "Divergent",
+        year: 2014,
+        genres: ["Фантастика", "Боевик", "Приключения"],
+        duration: "2 ч 19 мин",
+        description: "В обществе, разделённом на фракции, девушка узнаёт, что не подходит ни к одной из них. Её открытие может изменить всё.",
+        poster: "",
+        backdrop: "",
+        franchise: "Дивергент",
+        parts: "3 фильма"
+    },
 
-  if (!response.ok) {
-    throw new Error("Ошибка загрузки данных");
-  }
-
-  return response.json();
-}
-
-// Загрузка жанров
-
-async function loadGenres() {
-  const data = await api("/genre/movie/list");
-
-  genresList = data.genres;
-
-  const container = document.getElementById("genres");
-  container.innerHTML = "";
-
-  addGenreButton("Все", null, true);
-
-  genresList.forEach(genre => {
-    addGenreButton(genre.name, genre.id);
-  });
-}
-
-function addGenreButton(name, id, active = false) {
-  const button = document.createElement("button");
-
-  button.className = "genre" + (active ? " active" : "");
-  button.textContent = name;
-
-  button.onclick = () => {
-    document.querySelectorAll(".genre").forEach(b =>
-      b.classList.remove("active")
-    );
-
-    button.classList.add("active");
-
-    if (id === null) {
-      loadPopular();
-    } else {
-      loadByGenre(id, name);
-    }
-  };
-
-  document.getElementById("genres").appendChild(button);
-}
-
-// Карточки фильмов
-
-function renderMovies(list) {
-  currentMovies = list;
-  movieContainer.innerHTML = "";
-
-  message.textContent = list.length
-    ? ""
-    : "Ничего не найдено.";
-
-  list.forEach(movie => {
-    if (!movie.poster_path) return;
-
-    const card = document.createElement("div");
-    card.className = "movie";
-
-    card.innerHTML = `
-      <img src="${IMG}w342${movie.poster_path}"
-           alt="${movie.title}">
-      <h3>${movie.title}</h3>
-      <p>${(movie.release_date || "").slice(0,4)}</p>
-    `;
-
-    card.onclick = () => openMovie(movie.id);
-
-    movieContainer.appendChild(card);
-  });
-}
-
-// Популярное
-
-async function loadPopular() {
-  document.getElementById("sectionTitle").textContent =
-    "Популярное";
-
-  const data = await api("/movie/popular");
-  renderMovies(data.results);
-}
-
-// Поиск
-
-async function searchMovies() {
-  const value = document.getElementById("query")
-    .value.trim();
-
-  if (!value) return;
-
-  document.getElementById("sectionTitle").textContent =
-    "Результаты поиска";
-
-  message.textContent = "Поиск...";
-
-  try {
-    const genre = genresList.find(g =>
-      g.name.toLowerCase() === value.toLowerCase()
-    );
-
-    if (genre) {
-      await loadByGenre(genre.id, genre.name);
-      return;
+    {
+        id: 4,
+        title: "Пиксели",
+        original: "Pixels",
+        year: 2015,
+        genres: ["Комедия", "Фантастика", "Приключения"],
+        duration: "1 ч 45 мин",
+        description: "Инопланетяне принимают старые видеоигры за объявление войны и начинают нападать на Землю в виде игровых персонажей.",
+        poster: "",
+        backdrop: "",
+        franchise: "Отдельный фильм",
+        parts: "1 фильм"
     }
 
-    const data = await api(
-      "/search/movie?query=" + encodeURIComponent(value)
-    );
+];
 
-    renderMovies(data.results);
-  } catch (error) {
-    message.textContent = error.message;
-  }
+/* ==========================================
+   ОСНОВНАЯ ЛОГИКА САЙТА
+   ========================================== */
+
+let selectedGenre = "Все";
+let currentTab = "all";
+let currentFilm = null;
+
+let favorites = JSON.parse(localStorage.getItem("cinemora-favorites") || "[]");
+
+const allGenres = [
+    "Все",
+    ...new Set(films.flatMap(film => film.genres))
+];
+
+function renderGenres() {
+    const container = document.getElementById("genres");
+
+    container.innerHTML = allGenres.map(genre => `
+        <button
+            class="genre-btn ${selectedGenre === genre ? "active" : ""}"
+            onclick="selectGenre('${genre.replace(/'/g, "\\'")}')"
+        >
+            ${genre}
+        </button>
+    `).join("");
 }
 
-document.getElementById("query").addEventListener(
-  "keydown", e => {
-    if (e.key === "Enter") searchMovies();
-  }
-);
-
-// Фильтр по жанру
-
-async function loadByGenre(id, name) {
-  document.getElementById("sectionTitle").textContent =
-    name;
-
-  const data = await api(
-    "/discover/movie?with_genres=" + id +
-    "&sort_by=popularity.desc"
-  );
-
-  renderMovies(data.results);
+function selectGenre(genre) {
+    selectedGenre = genre;
+    renderGenres();
+    renderMovies();
 }
 
-// Страница фильма
+function setTab(tab) {
+    currentTab = tab;
 
-async function openMovie(id) {
-  home.style.display = "none";
-  details.style.display = "block";
-  window.scrollTo(0, 0);
+    document.getElementById("all-tab").classList.toggle("active", tab === "all");
+    document.getElementById("fav-tab").classList.toggle("active", tab === "favorites");
 
-  document.getElementById("movieTitle").textContent =
-    "Загрузка...";
+    document.getElementById("movies-title").textContent =
+        tab === "favorites" ? "Избранное" : "Популярное";
 
-  try {
-    const movie = await api(
-      "/movie/" + id + "?append_to_response=belongs_to_collection"
-    );
+    renderMovies();
+}
 
-    currentMovie = movie;
+function renderMovies(target = "movies", list = null) {
+    const container = document.getElementById(target);
 
-    document.getElementById("movieTitle").textContent =
-      movie.title;
+    if (!list) {
+        const query = document.getElementById("search").value.toLowerCase().trim();
 
-    document.getElementById("originalTitle").textContent =
-      movie.original_title + " · " +
-      (movie.release_date || "").slice(0,4);
+        list = films.filter(film => {
+            const matchesSearch =
+                film.title.toLowerCase().includes(query) ||
+                film.original.toLowerCase().includes(query) ||
+                film.genres.some(genre => genre.toLowerCase().includes(query));
 
-    document.getElementById("description").textContent =
-      movie.overview || "Описание пока отсутствует.";
+            const matchesGenre =
+                selectedGenre === "Все" ||
+                film.genres.includes(selectedGenre);
 
-    const hero = document.getElementById("hero");
+            const matchesTab =
+                currentTab === "all" ||
+                favorites.includes(film.id);
 
-    hero.style.backgroundImage = movie.backdrop_path
-      ? `url("${IMG}original${movie.backdrop_path}")`
-      : "linear-gradient(#26394d,#101923)";
-
-    const genreNames = movie.genres
-      .map(g => g.name).join(" · ");
-
-    document.getElementById("meta").innerHTML = `
-      <span>${(movie.release_date || "").slice(0,4)}</span>
-      <span>${genreNames}</span>
-      <span>${movie.runtime || "—"} мин.</span>
-      <span>★ ${movie.vote_average?.toFixed(1) || "—"}</span>
-    `;
-
-    updateFavoriteButton();
-
-    // Загрузка частей франшизы
-
-    const collection = movie.belongs_to_collection;
-
-    const partsBlock = document.getElementById("partsBlock");
-    const parts = document.getElementById("parts");
-
-    parts.innerHTML = "";
-    partsBlock.style.display = "none";
-
-    if (collection) {
-      const collectionData = await api(
-        "/collection/" + collection.id
-      );
-
-      partsBlock.style.display = "block";
-
-      collectionData.parts
-        .sort((a,b) =>
-          (a.release_date || "").localeCompare(
-            b.release_date || ""
-          )
-        )
-        .forEach(part => {
-          if (!part.poster_path) return;
-
-          const card = document.createElement("div");
-          card.className = "movie";
-
-          card.innerHTML = `
-            <img src="${IMG}w342${part.poster_path}">
-            <h3>${part.title}</h3>
-            <p>${(part.release_date || "").slice(0,4)}</p>
-          `;
-
-          card.onclick = () => openMovie(part.id);
-
-          parts.appendChild(card);
+            return matchesSearch && matchesGenre && matchesTab;
         });
     }
 
-  } catch (error) {
-    document.getElementById("movieTitle").textContent =
-      "Не удалось загрузить фильм.";
-  }
-}
-
-// Избранное
-
-function updateFavoriteButton() {
-  const btn = document.getElementById("favoriteBtn");
-
-  const saved = favorites.includes(currentMovie.id);
-
-  btn.textContent = saved
-    ? "♥ В избранном"
-    : "♡ В избранное";
-
-  btn.onclick = () => {
-    if (favorites.includes(currentMovie.id)) {
-      favorites = favorites.filter(
-        id => id !== currentMovie.id
-      );
-    } else {
-      favorites.push(currentMovie.id);
+    if (list.length === 0) {
+        container.innerHTML = `<div class="empty">Фильмы не найдены.</div>`;
+        return;
     }
 
-    localStorage.setItem(
-      "favorites",
-      JSON.stringify(favorites)
-    );
+    container.innerHTML = list.map(film => `
+        <div class="movie-card" onclick="openFilm(${film.id})">
+            <div class="poster">
+                ${film.poster
+                    ? `<img src="${film.poster}" alt="${film.title}" onerror="this.style.display='none'">`
+                    : `<div class="poster-placeholder">✦</div>`
+                }
+            </div>
+            <div class="movie-name">${film.title}</div>
+            <div class="movie-year">${film.year}</div>
+        </div>
+    `).join("");
+}
+
+function openFilm(id) {
+    const film = films.find(item => item.id === id);
+    if (!film) return;
+
+    currentFilm = film;
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("details").style.display = "block";
+
+    document.getElementById("detail-title").textContent = film.title;
+    document.getElementById("detail-original").textContent = film.original;
+
+    document.getElementById("detail-description").textContent =
+        film.description || "Описание пока не добавлено.";
+
+    document.getElementById("detail-meta").innerHTML = `
+        <span>${film.year}</span>
+        <span>${film.genres.join(", ")}</span>
+        <span>${film.duration || "Длительность не указана"}</span>
+        <span>${film.parts || "Количество частей не указано"}</span>
+    `;
+
+    document.getElementById("detail-poster").innerHTML =
+        film.poster
+            ? `<img src="${film.poster}" alt="${film.title}">`
+            : `<div class="poster-placeholder">✦</div>`;
+
+    const backdrop = document.getElementById("backdrop");
+
+    backdrop.style.backgroundImage = film.backdrop
+        ? `url("${film.backdrop}")`
+        : "linear-gradient(135deg, #354b65, #101722)";
+
+    document.getElementById("franchise-text").textContent =
+        film.franchise || "Информация о франшизе отсутствует.";
+
+    document.getElementById("franchise-section").style.display =
+        film.franchise ? "block" : "none";
 
     updateFavoriteButton();
-  };
+
+    const similar = films
+        .filter(item =>
+            item.id !== film.id &&
+            item.genres.some(genre => film.genres.includes(genre))
+        )
+        .slice(0, 4);
+
+    renderMovies("similar-movies", similar);
+
+    window.scrollTo(0, 0);
+    updateBackdrop();
 }
 
-async function showFavorites() {
-  home.style.display = "block";
-  details.style.display = "none";
+function updateFavoriteButton() {
+    const button = document.getElementById("favorite-button");
+    const isFavorite = favorites.includes(currentFilm.id);
 
-  document.getElementById("sectionTitle").textContent =
-    "Избранное";
+    button.textContent = isFavorite
+        ? "★ В избранном"
+        : "☆ Добавить в избранное";
 
-  if (!favorites.length) {
-    renderMovies([]);
-    message.textContent = "Пока нет избранных фильмов.";
-    return;
-  }
-
-  const results = await Promise.all(
-    favorites.map(id => api("/movie/" + id))
-  );
-
-  renderMovies(results);
+    button.classList.toggle("active", isFavorite);
 }
 
-function showHome() {
-  details.style.display = "none";
-  home.style.display = "block";
-  window.scrollTo(0, 0);
-}
+document.getElementById("favorite-button").addEventListener("click", () => {
+    if (!currentFilm) return;
 
-// Плавное исчезновение фонового постера
+    if (favorites.includes(currentFilm.id)) {
+        favorites = favorites.filter(id => id !== currentFilm.id);
+    } else {
+        favorites.push(currentFilm.id);
+    }
 
-window.addEventListener("scroll", () => {
-  if (details.style.display !== "block") return;
+    localStorage.setItem("cinemora-favorites", JSON.stringify(favorites));
 
-  const hero = document.getElementById("hero");
-
-  const opacity = Math.max(
-    0,
-    1 - window.scrollY / 420
-  );
-
-  hero.style.backgroundPosition =
-    `center ${30 + window.scrollY * 0.08}%`;
-
-  hero.style.setProperty(
-    "--poster-opacity",
-    opacity
-  );
-
-  hero.style.backgroundImage =
-    currentMovie?.backdrop_path
-      ? `linear-gradient(rgba(16,25,35,${1-opacity}), rgba(16,25,35,${1-opacity})), url("${IMG}original${currentMovie.backdrop_path}")`
-      : "";
+    updateFavoriteButton();
 });
 
-// Запуск
+function showHome() {
+    document.getElementById("details").style.display = "none";
+    document.getElementById("home").style.display = "block";
 
-async function start() {
-  if (API_KEY === "ВСТАВЬ_СВОЙ_API_KEY") {
-    message.textContent =
-      "Сначала добавь API-ключ TMDB в код.";
-    return;
-  }
+    currentFilm = null;
+    window.scrollTo(0, 0);
 
-  try {
-    await loadGenres();
-    await loadPopular();
-  } catch (error) {
-    message.textContent =
-      "Не удалось загрузить каталог. Проверь API-ключ.";
-  }
+    renderMovies();
 }
 
-start();
+function updateBackdrop() {
+    if (!currentFilm) return;
+
+    const backdrop = document.getElementById("backdrop");
+    const scroll = window.scrollY;
+
+    backdrop.style.opacity = Math.max(0, 1 - scroll / 400);
+}
+
+window.addEventListener("scroll", updateBackdrop);
+
+/* Запуск */
+
+renderGenres();
+renderMovies();
 
 </script>
+
 </body>
 </html>
